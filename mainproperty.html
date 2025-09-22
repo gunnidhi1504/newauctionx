@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuctionX | Premium Real Estate Auctions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a0e17;
+            --secondary: #131b2e;
+            --accent: #ffce5c;
+            --accent-dark: #e6b84c;
+            --text: #ffffff;
+            --text-secondary: #a0aec0;
+            --card-bg: #1a243a;
+            --success: #48bb78;
+            --danger: #f56565;
+            --info: #4299e1;
+        }
+
+        body {
+            background: var(--primary);
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(10, 14, 23, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--text);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .header-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text);
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .header-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .header-btn.primary {
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+        }
+
+        .header-btn.primary:hover {
+            background: var(--accent-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(rgba(10, 14, 23, 0.9), rgba(10, 14, 23, 0.9)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1173&q=80');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Properties Section */
+        .section-title {
+            text-align: center;
+            margin: 80px 0 50px;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 60px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .property-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .property-image {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--success);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .ai-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--info);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .property-content {
+            padding: 25px;
+        }
+
+        .property-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .property-location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .property-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .property-detail {
+            text-align: center;
+        }
+
+        .property-detail i {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .property-detail span {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .property-price {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .property-bid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .bid-time {
+            background: rgba(255, 206, 92, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .bid-btn {
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .bid-btn:hover {
+            background: var(--accent-dark);
+        }
+
+        /* View Details Button */
+        .view-details-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .view-details-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Property Link Overlay */
+        .property-link {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-gavel"></i>
+                    Auction<span>X</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">Home</a></li>
+                        <li><a href="propertyfilter.html">Properties</a></li>
+                        <li><a href="#">Auctions</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">About Us</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button class="header-btn">Login</button>
+                    <button class="header-btn primary">Register</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Premium Real Estate Auctions Reinvented</h1>
+                <p>Experience the future of property transactions with our AI-powered auction platform. Buy and sell exclusive properties with transparency and efficiency.</p>
+                <div class="hero-buttons">
+                    <a href="propertyfilter.html" class="btn btn-primary">Explore Properties</a>
+                    <a href="#" class="btn btn-secondary">How It Works</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Properties -->
+    <section class="container">
+        <h2 class="section-title">Featured Properties</h2>
+        <p class="section-subtitle">Discover exclusive properties with transparent bidding and AI-powered valuation insights</p>
+        <div class="properties-grid">
+            <!-- Property 1 -->
+            <div class="property-card" data-id="1">
+                <div class="property-image" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1176&q=80');">
+                    <div class="property-badge">Verified</div>
+                    <div class="ai-badge"><i class="fas fa-robot"></i> AI Recommended</div>
+                </div>
+                <div class="property-content">
+                    <h3 class="property-title">Luxury Villa in Greater Noida</h3>
+                    <div class="property-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>TechZone 2, Greater Noida</span>
+                    </div>
+                    <div class="property-details">
+                        <div class="property-detail">
+                            <i class="fas fa-home"></i>
+                            <span>Villa</span>
+                        </div>
+                        <div class="property-detail">
+                            <i class="fas fa-bed"></i>
+                            <span>4 Beds</span>
+                        </div>
+                        <div class="property-detail">
+                            <i class="fas fa-bath"></i>
+                            <span>3 Baths</span>
+                        </div>
+                        <div class="property-detail">
+                            <i class="fas fa-ruler-combined"></i>
+                            <span>3200 sq ft</span>
+                        </div>
+                    </div>
+                    <div class="property-price">₹82,00,000</div>
+                    <div class="property-bid">
+                        <div class="bid-time">3 days left</div>
+                        <button class="bid-btn" data-id="1">Place Bid</button>
+                    </div>
+                    <a href="propertyfilter.html?property=1" class="view-details-btn">View Details</a>
+                </div>
+                <a href="propertyfilter.html?property=1" class="property-link"></a>
+            </div>
+
+            <!-- Property 2 -->
+            <div class="property-card" data-id="2">
+                <div class="property-image" style="background-image: url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80');">
+                    <div class="property-badge">Verified</div>
+                    <div class="ai-badge"><i class="fas fa-robot"></i> AI Insights</div>
+                </div>
+                <div class="property-content">
+                    <h3 class="property-title">Commercial Space in TechZone</h3>
+                    <div class="property-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>TechZone 2, Greater Noida</span>
+                    </div>
+                    <div class="property-details">
+                        <div class="property-detail">
+                            <i class="fas fa-building"></i>
+                            <span>Commercial</span>
+                        </div>
+                        <div class="property-detail">
+                            <i class="fas fa-door-open"></i>
+                            <span>6 Rooms</span>
+                        </div>
+                        <div class="property-detail">
+                            <i class="fas fa-bath"></i>
+                            <span>2 Baths</span>
+                        </div>
+                        <div class="property-detail">
+                            <i class="fas fa-ruler-combined"></i>
+                            <span>2500 sq ft</span>
+                        </div>
+                    </div>
+                    <div class="property-price">₹55,00,000</div>
+                    <div class="property-bid">
+                        <div class="bid-time">1 day left</div>
+                        <button class="bid-btn" data-id="2">Place Bid</button>
+                    </div>
+                    <a href="propertyfilter.html?property=2" class="view-details-btn">View Details</a>
+                </div>
+                <a href="propertyfilter.html?property=2" class="property-link"></a>
+            </div>
+
+            <!-- Property 3 -->
+            <div class="property-card" data-id="3">
+                <div class="property-image" style="background-image: url('https://images.unsplash.com/photo-1574362848149-11496d93a7c7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=784&q=80');">
+                    <div class="property-badge">New</div>
+                    <div class="ai-badge"><i class="fas fa-robot"></i> AI Valued</div>
+                </div>
+                <div class="property-content">
+                    <h3 class="property-title">Residential Apartment in Noida</h3>
+                    <div class="property-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Sector 62, Noida</span>
+                    </div>
+                    <div class="property-details">
+                        <div class="property-detail">
+                            <i class="fas fa-building"></i>
+                            <span>Apartment</span>
+                        </div>
+                        <div class="property-detail">
+                            <i class="fas fa-bed"></i>
+                            <span>3 Beds</span>
+                        </div>
+                        <div class="property-detail">
+                            <i class="fas fa-bath"></i>
+                            <span>2 Baths</span>
+                        </div>
+                        <div class="property-detail">
+                            <i class="fas fa-ruler-combined"></i>
+                            <span>1800 sq ft</span>
+                        </div>
+                    </div>
+                    <div class="property-price">₹48,00,000</div>
+                    <div class="property-bid">
+                        <div class="bid-time">5 days left</div>
+                        <button class="bid-btn" data-id="3">Place Bid</button>
+                    </div>
+                    <a href="propertyfilter.html?property=3" class="view-details-btn">View Details</a>
+                </div>
+                <a href="propertyfilter.html?property=3" class="property-link"></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Auction Section -->
+    <section class="auction-section">
+        <div class="container">
+            <div class="auction-content">
+                <div class="auction-image">
+                    <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1296&q=80" alt="Luxury Villa">
+                </div>
+                <div class="auction-info">
+                    <h2 class="auction-title">Live Auction: Luxury Villa</h2>
+                    <p class="auction-desc">
+                        This stunning 4BHK villa features modern architecture, premium finishes, and a beautiful garden area. 
+                        Located in the prime area of Greater Noida, it offers easy access to tech parks, shopping centers, and schools.
+                        Our AI valuation system estimates this property to be worth between ₹80-85 lakhs based on recent market trends.
+                    </p>
+                    <div class="auction-timer">
+                        <div class="timer-title">
+                            <i class="fas fa-clock"></i>
+                            <span>Auction Ends In:</span>
+                        </div>
+                        <div class="timer-display">
+                            <div class="timer-unit">
+                                <div class="timer-value">02</div>
+                                <div class="timer-label">Days</div>
+                            </div>
+                            <div class="timer-unit">
+                                <div class="timer-value">12</div>
+                                <div class="timer-label">Hours</div>
+                            </div>
+                            <div class="timer-unit">
+                                <div class="timer-value">45</div>
+                                <div class="timer-label">Mins</div>
+                            </div>
+                            <div class="timer-unit">
+                                <div class="timer-value">18</div>
+                                <div class="timer-label">Secs</div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="auction-btn">Join Live Auction</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="container">
+        <h2 class="section-title">Why Choose AuctionX</h2>
+        <p class="section-subtitle">Our platform combines cutting-edge technology with traditional auction excellence</p>
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-robot"></i>
+                <h3>AI-Powered Insights</h3>
+                <p>Our advanced AI provides accurate property valuations, market trends, and investment recommendations.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Secure Transactions</h3>
+                <p>Blockchain-based verification and escrow services ensure completely secure and transparent transactions.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-globe"></i>
+                <h3>Global Reach</h3>
+                <p>Connect with buyers and sellers from around the world with our multilingual platform.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-bolt"></i>
+                <h3>Real-Time Bidding</h3>
+                <p>Experience seamless real-time bidding with instant notifications and live auction streaming.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About AuctionX</h3>
+                    <p>India's premier AI-powered real estate auction platform, bringing transparency and efficiency to property transactions.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="propertyfilter.html">Featured Properties</a></li>
+                        <li><a href="#">Upcoming Auctions</a></li>
+                        <li><a href="#">Testimonials</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Market Reports</a></li>
+                        <li><a href="#">Property Guides</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Support Center</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> TechZone 2, Greater Noida, UP</p>
+                    <p><i class="fas fa-phone"></i> +91 9876543210</p>
+                    <p><i class="fas fa-envelope"></i> info@auctionx.com</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 AuctionX. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Property data
+        const properties = {
+            1: {
+                title: "Luxury Villa in Greater Noida",
+                image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1176&q=80",
+                price: "₹82,00,000",
+                location: "TechZone 2, Greater Noida",
+                currentBid: 8200000,
+                bids: [
+                    { name: "Rahul S.", amount: 8200000, time: "2 minutes ago" },
+                    { name: "Priya M.", amount: 8150000, time: "5 minutes ago" },
+                    { name: "Amit K.", amount: 8100000, time: "10 minutes ago" }
+                ]
+            },
+            2: {
+                title: "Commercial Space in TechZone",
+                image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80",
+                price: "₹55,00,000",
+                location: "TechZone 2, Greater Noida",
+                currentBid: 5500000,
+                bids: [
+                    { name: "Sanjay P.", amount: 5500000, time: "15 minutes ago" },
+                    { name: "Neha R.", amount: 5450000, time: "25 minutes ago" },
+                    { name: "Vikram S.", amount: 5400000, time: "35 minutes ago" }
+                ]
+            },
+            3: {
+                title: "Residential Apartment in Noida",
+                image: "https://images.unsplash.com/photo-1574362848149-11496d93a7c7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=784&q=80",
+                price: "₹48,00,000",
+                location: "Sector 62, Noida",
+                currentBid: 4800000,
+                bids: [
+                    { name: "Anjali M.", amount: 4800000, time: "1 hour ago" },
+                    { name: "Rajesh K.", amount: 4750000, time: "2 hours ago" },
+                    { name: "Sneha P.", amount: 4700000, time: "3 hours ago" }
+                ]
+            }
+        };
+
+        // Countdown timer functionality
+        function updateTimer() {
+            const days = document.querySelector('.timer-unit:nth-child(1) .timer-value');
+            const hours = document.querySelector('.timer-unit:nth-child(2) .timer-value');
+            const minutes = document.querySelector('.timer-unit:nth-child(3) .timer-value');
+            const seconds = document.querySelector('.timer-unit:nth-child(4) .timer-value');
+            
+            let sec = parseInt(seconds.innerText);
+            let min = parseInt(minutes.innerText);
+            let hr = parseInt(hours.innerText);
+            let d = parseInt(days.innerText);
+            
+            sec--;
+            
+            if (sec < 0) {
+                sec = 59;
+                min--;
+                
+                if (min < 0) {
+                    min = 59;
+                    hr--;
+                    
+                    if (hr < 0) {
+                        hr = 23;
+                        d--;
+                        
+                        if (d < 0) {
+                            d = 0;
+                            hr = 0;
+                            min = 0;
+                            sec = 0;
+                        }
+                    }
+                }
+            }
+            
+            seconds.innerText = sec.toString().padStart(2, '0');
+            minutes.innerText = min.toString().padStart(2, '0');
+            hours.innerText = hr.toString().padStart(2, '0');
+            days.innerText = d.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateTimer, 1000);
+        
+        // Property card interaction
+        const propertyCards = document.querySelectorAll('.property-card');
+        propertyCards.forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (!e.target.classList.contains('bid-btn')) {
+                    const propertyId = this.getAttribute('data-id');
+                    window.location.href = `propertyfilter.html?property=${propertyId}`;
+                }
+            });
+        });
+        
+        // Bid button functionality
+        const bidButtons = document.querySelectorAll('.bid-btn');
+        const biddingModal = document.getElementById('biddingModal');
+        const modalClose = document.querySelector('.modal-close');
+        const modalPropertyImage = document.getElementById('modalPropertyImage');
+        const modalPropertyTitle = document.getElementById('modalPropertyTitle');
+        const modalPropertyPrice = document.getElementById('modalPropertyPrice');
+        const modalPropertyLocation = document.getElementById('modalPropertyLocation');
+        const modalCurrentBid = document.getElementById('modalCurrentBid');
+        const modalBiddingHistory = document.getElementById('modalBiddingHistory');
+        const modalBidInput = document.getElementById('modalBidInput');
+        const modalBidSubmit = document.getElementById('modalBidSubmit');
+        
+        let currentPropertyId = null;
+        
+        bidButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                currentPropertyId = this.getAttribute('data-id');
+                openBiddingModal(currentPropertyId);
+            });
+        });
+        
+        modalClose.addEventListener('click', function() {
+            biddingModal.classList.remove('active');
+        });
+        
+        biddingModal.addEventListener('click', function(e) {
+            if (e.target === biddingModal) {
+                biddingModal.classList.remove('active');
+            }
+        });
+        
+        modalBidSubmit.addEventListener('click', function() {
+            placeBid(currentPropertyId);
+        });
+        
+        modalBidInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                placeBid(currentPropertyId);
+            }
+        });
+        
+        function openBiddingModal(propertyId) {
+            const property = properties[propertyId];
+            
+            // Update modal content
+            modalPropertyImage.src = property.image;
+            modalPropertyTitle.textContent = property.title;
+            modalPropertyPrice.textContent = property.price;
+            modalPropertyLocation.innerHTML = `<i class="fas fa-map-marker-alt"></i><span>${property.location}</span>`;
+            modalCurrentBid.textContent = `₹${property.currentBid.toLocaleString('en-IN')}`;
+            
+            // Set bid input value to current bid + 50,000
+            modalBidInput.value = property.currentBid + 50000;
+            modalBidInput.min = property.currentBid + 50000;
+            
+            // Update bidding history
+            modalBiddingHistory.innerHTML = '';
+            property.bids.forEach(bid => {
+                const bidItem = document.createElement('div');
+                bidItem.className = 'modal-bid-item';
+                bidItem.innerHTML = `
+                    <div class="modal-bidder-name">${bid.name}</div>
+                    <div class="modal-bid-amount">₹${bid.amount.toLocaleString('en-IN')}</div>
+                    <div class="modal-bid-time">${bid.time}</div>
+                `;
+                modalBiddingHistory.appendChild(bidItem);
+            });
+            
+            // Show modal
+            biddingModal.classList.add('active');
+        }
+        
+        function placeBid(propertyId) {
+            const bidAmount = parseInt(modalBidInput.value);
+            const property = properties[propertyId];
+            
+            if (isNaN(bidAmount) || bidAmount <= property.currentBid) {
+                alert('Your bid must be higher than the current bid!');
+                return;
+            }
+            
+            // Update current bid
+            property.currentBid = bidAmount;
+            modalCurrentBid.textContent = `₹${bidAmount.toLocaleString('en-IN')}`;
+            
+            // Add to bidding history
+            const now = new Date();
+            const timeString = 'Just now';
+            
+            property.bids.unshift({
+                name: 'You',
+                amount: bidAmount,
+                time: timeString
+            });
+            
+            // Update bidding history in modal
+            const bidItem = document.createElement('div');
+            bidItem.className = 'modal-bid-item';
+            bidItem.innerHTML = `
+                <div class="modal-bidder-name">You</div>
+                <div class="modal-bid-amount">₹${bidAmount.toLocaleString('en-IN')}</div>
+                <div class="modal-bid-time">${timeString}</div>
+            `;
+            modalBiddingHistory.prepend(bidItem);
+            
+            // Increase next bid suggestion
+            modalBidInput.value = bidAmount + 50000;
+            modalBidInput.min = bidAmount + 50000;
+            
+            // Show success message
+            showNotification('Your bid has been placed successfully!');
+            
+            // Simulate other bidders after a delay
+            setTimeout(() => {
+                simulateOtherBidder(propertyId, bidAmount);
+            }, 5000);
+        }
+        
+        function simulateOtherBidder(propertyId, currentBidAmount) {
+            const property = properties[propertyId];
+            const newBidAmount = currentBidAmount + Math.floor(Math.random() * 50000) + 25000;
+            
+            // Update current bid
+            property.currentBid = newBidAmount;
+            modalCurrentBid.textContent = `₹${newBidAmount.toLocaleString('en-IN')}`;
+            
+            // Add to bidding history
+            const bidderNames = ['Rahul S.', 'Priya M.', 'Amit K.', 'Neha R.', 'Sanjay P.'];
+            const randomName = bidderNames[Math.floor(Math.random() * bidderNames.length)];
+            
+            property.bids.unshift({
+                name: randomName,
+                amount: newBidAmount,
+                time: 'Just now'
+            });
+            
+            // Update bidding history in modal
+            const bidItem = document.createElement('div');
+            bidItem.className = 'modal-bid-item';
+            bidItem.innerHTML = `
+                <div class="modal-bidder-name">${randomName}</div>
+                <div class="modal-bid-amount">₹${newBidAmount.toLocaleString('en-IN')}</div>
+                <div class="modal-bid-time">Just now</div>
+            `;
+            modalBiddingHistory.prepend(bidItem);
+            
+            // Increase next bid suggestion
+            modalBidInput.value = newBidAmount + 50000;
+            modalBidInput.min = newBidAmount + 50000;
+            
+            // Show notification
+            showNotification(`${randomName} outbid you!`);
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.position = 'fixed';
+            notification.style.bottom = '20px';
+            notification.style.left = '20px';
+            notification.style.backgroundColor = 'var(--card-bg)';
+            notification.style.color = 'var(--text)';
+            notification.style.padding = '15px 20px';
+            notification.style.borderRadius = '8px';
+            notification.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.2)';
+            notification.style.zIndex = '2000';
+            notification.style.borderLeft = '4px solid var(--accent)';
+            notification.innerText = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transition = 'opacity 0.5s';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 500);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
